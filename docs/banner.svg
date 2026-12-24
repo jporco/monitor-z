@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="188" viewBox="0 0 840 188" role="img" aria-labelledby="titulo subtitulo">
+  <title id="titulo">Monitor Z</title>
+  <desc id="subtitulo">Monitoramento · Zabbix · redes · backups · servidores</desc>
+  <rect width="840" height="188" rx="19" fill="#10192b"/>
+  <rect x="1" y="1" width="838" height="186" rx="18" fill="none" stroke="#54d58b" stroke-opacity=".46"/>
+  <g fill="none" stroke="#54d58b" stroke-width="2" opacity=".16">
+    <path d="M715 13h76v88m-49-64h70v95m-41-65h44v91"/>
+    <path d="M600 155h58l26-26h39"/>
+  </g>
+  <rect x="31" y="46" width="96" height="96" rx="18" fill="#54d58b" fill-opacity=".13"/>
+  <g transform="translate(47 62)" stroke="#54d58b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="9" width="54" height="40" rx="6"/>
+    <path d="M13 30h10l6-13 8 23 6-10h9M32 49v9m-17 0h34"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="153" y="57" fill="#54d58b" font-size="15" font-weight="700" letter-spacing="2">MONITORAMENTO E INFRAESTRUTURA</text>
+    <text x="151" y="106" fill="#f8fafc" font-size="43" font-weight="700">Monitor Z</text>
+    <text x="153" y="140" fill="#d2ddec" font-size="18">Zabbix · Redes · Backups · Servidores</text>
+    <g transform="translate(676 48)">
+      <rect width="128" height="93" rx="8" fill="#152238" stroke="#345248"/>
+      <rect width="128" height="19" rx="8" fill="#1b2c40"/>
+      <circle cx="12" cy="9.5" r="3" fill="#54d58b"/>
+      <rect x="21" y="7" width="44" height="5" rx="2" fill="#7ca1ba" opacity=".6"/>
+      <g fill="#54d58b">
+        <rect x="10" y="27" width="31" height="13" rx="3" opacity=".34"/>
+        <rect x="45" y="27" width="31" height="13" rx="3" opacity=".21"/>
+        <rect x="80" y="27" width="38" height="13" rx="3" opacity=".32"/>
+        <rect x="10" y="46" width="48" height="5" rx="2" opacity=".85"/>
+        <rect x="10" y="56" width="27" height="5" rx="2" opacity=".62"/>
+        <rect x="10" y="66" width="60" height="5" rx="2" opacity=".8"/>
+        <rect x="10" y="76" width="36" height="5" rx="2" opacity=".63"/>
+      </g>
+      <rect x="80" y="46" width="38" height="5" rx="2" fill="#f3c36b"/>
+      <rect x="80" y="56" width="19" height="5" rx="2" fill="#54d58b"/>
+      <rect x="80" y="66" width="34" height="5" rx="2" fill="#f46d7c"/>
+      <rect x="80" y="76" width="24" height="5" rx="2" fill="#54d58b"/>
+    </g>
+  </g>
+</svg>

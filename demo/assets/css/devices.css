@@ -1,0 +1,68 @@
+#devices-page[hidden]{display:none!important}
+#devices-page{width:100%;min-width:0;padding:6px 9px}
+#devices-page>header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+#devices-page h1{font-size:19px;margin:0}
+#devices-count,.sul-key{color:var(--mu);font-size:11px}
+#devices-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:start}
+.sul-group{grid-column:span 6;border:1px solid color-mix(in srgb,var(--kind),var(--bd) 58%);background:var(--panel);padding:4px;border-radius:5px;min-width:0;--kind:var(--link)}
+.sul-group[data-kind="1"]{--kind:#7b53b7}
+.sul-group[data-kind="2"]{--kind:#269088}
+.sul-group[data-kind="3"]{--kind:#b97025}
+.sul-group[data-kind="4"]{--kind:#497dbd}
+.sul-group[data-kind="5"]{--kind:#68778b;grid-column:1/-1}
+.sul-group h2{font-size:11px;margin:0 0 3px;border-left:3px solid var(--kind);padding-left:4px;color:var(--tx)}
+.sul-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,111px),1fr));gap:2px}
+.sul-device{--state:var(--mu);display:grid;gap:0;line-height:1.08;min-width:0;border:1px solid var(--bd);border-left:2px solid var(--state);border-radius:3px;padding:2px 3px;background:color-mix(in srgb,var(--state),var(--panel) 94%)}
+.sul-device[data-status=up]{--state:var(--ok)}
+.sul-device[data-status=down]{--state:var(--dn-tx)}
+.sul-device strong{font-size:10px;overflow-wrap:anywhere}
+.sul-device small{font-size:9px}
+.sul-state{color:var(--state);font-weight:650}
+.sul-last{color:var(--mu);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sul-group{grid-column:1/-1}body.mon-servers-active{overflow:auto}}
+.sul-key {display:inline-flex;gap:8px;flex-wrap:wrap}
+.sul-key i {font-style:normal;margin-right:2px;color:var(--mu)}
+.sul-key .on {color:var(--ok)}
+.sul-key .off {color:var(--dn-tx)}
+@media(min-width:900px) and (max-height:700px) {
+  #devices-page{padding:4px 6px}
+  .sul-group{padding:3px}
+  .sul-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,94px),1fr))}
+  .sul-device{padding:1px 2px}
+  .sul-device strong{font-size:9.5px}
+  .sul-device small{font-size:8px}
+}
+
+#devices-cards.auto-card-grid {grid-auto-flow:row dense}
+#devices-cards.auto-card-grid > .sul-group {grid-column:span var(--group-span,12)}
+@media(max-width:700px){#devices-cards.auto-card-grid > .sul-group {grid-column:1/-1}}
+
+#devices-page {padding:4px 7px 5px}
+#devices-page > header {gap:7px;margin-bottom:3px}
+#devices-page h1 {font-size:17px}
+#devices-cards.mon-packed-grid {
+  grid-template-columns:repeat(24,minmax(0,1fr));grid-auto-rows:1px;
+  grid-auto-flow:row dense;column-gap:4px;row-gap:0;align-items:start;
+}
+#devices-cards.mon-packed-grid > .sul-group {
+  grid-column:var(--group-x,1) / span var(--group-span,24);grid-row:var(--group-y,1) / span var(--group-height,1);align-self:start;padding:3px;min-height:0;
+}
+#devices-cards.mon-packed-grid .sul-grid {grid-template-columns:repeat(var(--card-columns,1),minmax(0,1fr));gap:2px;align-items:start}
+#devices-cards.mon-packed-grid .sul-group h2 {font-size:11px;line-height:1.1;margin-bottom:3px}
+#devices-cards.mon-packed-grid .sul-device {padding:2px;line-height:1.08}
+#devices-cards.mon-packed-grid .sul-device strong {font-size:10px}
+#devices-cards.mon-packed-grid .sul-device small {font-size:9px}
+#devices-cards.mon-packed-grid[data-pack=compact] .sul-device {padding:1px 2px}
+#devices-cards.mon-packed-grid[data-pack=compact] .sul-device small {font-size:8.5px}
+#devices-cards.mon-packed-grid[data-pack=tight] .sul-device {padding:1px}
+#devices-cards.mon-packed-grid[data-pack=tight] .sul-device strong {font-size:9px}
+#devices-cards.mon-packed-grid[data-pack=tight] .sul-device small {font-size:8px}
+#devices-cards.mon-packed-grid[data-pack=mobile] {grid-template-columns:1fr;grid-auto-rows:auto;gap:4px}
+#devices-cards.mon-packed-grid[data-pack=mobile] > .sul-group {grid-column:1/-1;grid-row:auto}
+#devices-cards.mon-packed-grid[data-pack=mobile] .sul-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}
+
+@media(min-width:1600px){
+ #devices-cards.mon-packed-grid[data-pack=normal] .sul-device strong{font-size:11.5px}
+ #devices-cards.mon-packed-grid[data-pack=normal] .sul-device small{font-size:10.5px}
+ #devices-cards.mon-packed-grid[data-pack=normal] .sul-group h2{font-size:12px}
+}

@@ -1,0 +1,36 @@
+@property --wg-border-angle { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.wg-online-card[hidden]{display:none}
+.wg-online-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;gap:.55rem;flex:0 0 auto;
+  min-height:26px;margin:3px 6px;padding:3px 8px;
+  border:1px solid transparent;border-radius:5px;
+  background:linear-gradient(var(--wg-panel),var(--wg-panel)) padding-box,
+    conic-gradient(from var(--wg-border-angle),var(--wg-line) 0 78%,var(--wg-light) 87%,var(--wg-line) 96%) border-box;
+  --wg-panel:#1b2721;--wg-line:#325240;--wg-light:#76b892;--wg-ink:#9ed3aa;
+  color:var(--wg-ink);font-size:11px;
+  animation:wg-border-turn 12s linear infinite;
+}
+html[data-theme="light"] .wg-online-card{
+  --wg-panel:#edf7ef;--wg-line:#adcdb5;--wg-light:#519b6e;--wg-ink:#29633b;
+}
+.wg-online-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(164,229,180,.095) 50%,transparent 60%);
+  transform:translateX(-120%);animation:wg-card-sheen 23s ease-in-out infinite;
+}
+.wg-online-card h2{margin:0;color:inherit;font-size:11px;white-space:nowrap}
+.wg-online-dot{height:6px;width:6px;border-radius:50%;flex:none;background:currentColor}
+.wg-online-names{min-width:0;overflow-wrap:anywhere;font-weight:600}
+@keyframes wg-border-turn{to{--wg-border-angle:360deg}}
+@keyframes wg-card-sheen{0%,88%{transform:translateX(-120%)}96%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){
+  .wg-online-card,.wg-online-card::after{animation:none}
+}
+
+.top-market .wg-online-compact{
+  min-width:0;max-width:min(270px,25vw);min-height:18px;
+  margin:0;padding:0 6px;gap:5px;line-height:1.2;
+}
+.wg-online-compact .wg-online-names{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.top-market .wg-online-compact{max-width:min(185px,19vw)}}

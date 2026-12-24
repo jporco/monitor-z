@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="156" viewBox="0 0 840 156" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura do Monitor Z</title>
+  <desc id="desc">Zabbix e integrações alimentam a API do Monitor Z, que fornece dados aos painéis web.</desc>
+  <rect width="840" height="156" rx="16" fill="#10192b"/>
+  <rect x="1" y="1" width="838" height="154" rx="15" fill="none" stroke="#34445e"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <g transform="translate(24 24)">
+      <rect width="235" height="108" rx="12" fill="#162238" stroke="#536a88"/>
+      <circle cx="22" cy="23" r="5" fill="#54d58b"/>
+      <text x="36" y="28" font-size="13" font-weight="700" fill="#a5bed8">COLETA</text>
+      <text x="18" y="58" font-size="22" font-weight="700" fill="#f8fafc">Zabbix</text>
+      <text x="18" y="83" font-size="12" fill="#b7c7da">Agentes · proxies · integrações</text>
+    </g>
+    <g transform="translate(303 24)">
+      <rect width="235" height="108" rx="12" fill="#162e2b" stroke="#54d58b" stroke-opacity=".7"/>
+      <circle cx="22" cy="23" r="5" fill="#54d58b"/>
+      <text x="36" y="28" font-size="13" font-weight="700" fill="#91dfb1">PROCESSAMENTO</text>
+      <text x="18" y="58" font-size="22" font-weight="700" fill="#f8fafc">API Monitor Z</text>
+      <text x="18" y="83" font-size="12" fill="#bde1d0">PHP · cache · estados · autorização</text>
+    </g>
+    <g transform="translate(582 24)">
+      <rect width="234" height="108" rx="12" fill="#162238" stroke="#536a88"/>
+      <circle cx="22" cy="23" r="5" fill="#54d58b"/>
+      <text x="36" y="28" font-size="13" font-weight="700" fill="#a5bed8">VISUALIZAÇÃO</text>
+      <text x="18" y="58" font-size="22" font-weight="700" fill="#f8fafc">Painéis web</text>
+      <text x="18" y="83" font-size="12" fill="#b7c7da">Monitores · estações · NOC</text>
+    </g>
+    <g stroke="#54d58b" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M268 78h26m-8-6 8 6-8 6M547 78h26m-8-6 8 6-8 6"/></g>
+  </g>
+</svg>

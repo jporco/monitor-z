@@ -1,0 +1,29 @@
+/* Browser-local alert controls and the collapsed monitor filter. */
+.top-controls .search-toggle{min-width:26px;width:26px;padding:0;display:grid;place-items:center;color:var(--tx);}
+.search-toggle[aria-expanded="true"]{color:var(--ok);border-color:var(--ok)}
+#monitor-search[hidden]{display:none!important}
+.monitor-search{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;padding:4px 12px;background:var(--top);border-bottom:1px solid var(--bd)}
+.monitor-search label{font-size:12px;color:var(--mu)}
+.monitor-search input{width:min(340px,65vw);min-width:0;height:27px;padding:0 8px;font:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:4px;color:var(--tx)}
+.monitor-search input:focus{outline:1px solid var(--focus)}
+.monitor-search #search-close{min-width:26px;width:26px;height:27px;font-size:19px;line-height:1;padding:0}
+.mon-servers-active #search-toggle,.mon-servers-active #monitor-search{display:none!important}
+.alert-controls{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.alert-controls #snd{min-width:51px;padding-inline:5px}
+.alert-controls #snd-test{padding-inline:5px}
+.alert-controls #alert-volume-value{min-width:31px;text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--mu)}
+.alert-controls #snd.blocked{color:var(--warn,#f4b95b);border-color:currentColor}
+.alert-controls #snd[aria-pressed="false"]{color:var(--mu)}
+.alert-controls #vol{border:0;accent-color:var(--ok);background:transparent;cursor:pointer}
+.alert-controls #vol.is-zero{accent-color:var(--mu)}
+.alert-controls #snd-test.testing{color:var(--hd);border-color:var(--ok)}
+
+/* Same server status feed as the Servidores page, compact and no clipped names. */
+#server-outages:not([hidden]){display:flex;flex-wrap:wrap;align-items:flex-start;gap:3px 7px;flex:0 0 auto;margin:2px 5px;padding:3px 5px;border-radius:4px}
+#server-outages h2{margin:2px 0;font-size:11px;line-height:1.25;flex:0 0 auto}
+#server-outage-list{display:flex;flex:1 1 200px;min-width:0;gap:2px 4px;flex-wrap:wrap;align-items:flex-start}
+#server-outage-list span{max-width:100%;border-radius:3px;padding:0 4px;font-size:11px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .alert-controls{gap:3px}.alert-controls #alert-volume-value{min-width:27px}
+ .monitor-search{padding-inline:6px}
+}

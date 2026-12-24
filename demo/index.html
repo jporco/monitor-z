@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Z · Demonstração</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("mon-theme");
+      document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/wg-online.css">
+  <link rel="stylesheet" href="assets/css/servers.css">
+  <link rel="stylesheet" href="assets/css/devices.css">
+  <link rel="stylesheet" href="assets/css/monitor-controls.css">
+  <link rel="stylesheet" href="assets/css/performance.css">
+  <link rel="stylesheet" href="assets/css/adaptive-board.css">
+  <style>.demo-tag{font:700 10px system-ui;color:#73dbae;white-space:nowrap}.top .demo-tag{margin-right:6px}.demo-note{position:fixed;right:10px;bottom:7px;background:#132131;color:#94dfc0;border:1px solid #447965;border-radius:4px;padding:4px 8px;font:600 10px system-ui;z-index:9999;pointer-events:none}</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-brand"><span class="demo-tag">MONITOR Z · DEMONSTRAÇÃO</span><span class="mon-clock-frame"><span id="clock" class="clock">--:--:--</span></span></div>
+    <div class="top-market">
+      <span id="wg-online-compact" class="wg-online-card wg-online-compact" hidden><span class="wg-online-dot" aria-hidden="true"></span><span id="wg-online-compact-names" class="wg-online-names"></span></span>
+      <span class="fx-rate" title="Cotação de compra do dólar">USD <b id="fx-value">—</b></span>
+      <span id="wx" class="wx" title="tempo"><i id="wx-ico" class="wx-ico" aria-hidden="true"></i><b id="wx-temp">—°</b></span>
+    </div>
+    <div class="radio-info" id="radio-info" title="Informações complementares">
+      <span class="radio-icon" aria-hidden="true">♫</span>
+      <span class="radio-text"><b id="radio-title">...</b><small id="radio-detail">...</small></span>
+      <b class="radio-volume" id="radio-volume">...</b>
+      <div class="radio-karaoke" id="radio-karaoke" hidden aria-label="Karaokê">
+        <span class="radio-karaoke-line" id="radio-karaoke-line"></span>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button id="mon-view-toggle" type="button" class="theme" title="Alternar página (Q)" aria-keyshortcuts="Q">Servidores · Q</button>
+      <button id="search-toggle" class="theme search-toggle" type="button" title="Pesquisar no monitor" aria-label="Pesquisar no monitor" aria-expanded="false" aria-controls="monitor-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <span id="age" class="muted">—</span>
+      <div class="alert-controls" aria-label="Áudio dos alertas neste navegador">
+        <button disabled id="snd" type="button" class="snd" aria-pressed="true" title="Alertas neste navegador">Alertas (demo)</button>
+        <input disabled id="vol" class="vol" type="range" min="0" max="100" step="1" title="Volume dos alertas neste navegador" aria-label="Volume dos alertas">
+        <output id="alert-volume-value" for="vol" title="Volume dos alertas">70%</output>
+        <button disabled id="snd-test" type="button" class="snd" title="Testar som dos alertas neste navegador">Teste</button>
+      </div>
+      <button id="theme" type="button" class="theme" title="tema">escuro</button>
+    </div>
+  </header>
+  <section id="monitor-search" class="monitor-search" aria-label="Pesquisa no monitor" hidden>
+    <label for="q">Pesquisa</label>
+    <input id="q" type="search" placeholder="Filtrar equipamentos e backups" autocomplete="off" aria-label="Filtrar">
+    <button id="search-close" class="theme" type="button" title="Fechar e limpar pesquisa" aria-label="Fechar e limpar pesquisa">×</button>
+  </section>
+  <div id="shift-banner" class="shift-banner" hidden><span>✦</span> TÉRMINO DO EXPEDIENTE <span>✦</span></div>
+  <section id="wg-online" class="wg-online-card" aria-labelledby="wg-online-title" hidden>
+    <span class="wg-online-dot" aria-hidden="true"></span>
+    <h2 id="wg-online-title" title="Clientes com handshake recente no WireGuard">Clientes WG</h2>
+    <span class="wg-online-names" id="wg-online-names"></span>
+  </section>
+  <section class="external-hds" aria-label="HDs externos">
+    <h2>HDs externos</h2><div id="external-hds" class="external-hds-tiles"></div><small id="external-hds-status">Consultando…</small>
+  </section>
+  <section id="server-outages" class="mon-outages" aria-label="Serv. sem conexão" hidden><h2 id="server-outage-heading">Serv. sem conexão</h2><div id="server-outage-list"></div></section>
+  <main class="layout">
+    <section class="dev-row">
+      <article class="panel">
+        <h2>APs · Rede A <small id="n-ap"></small></h2>
+        <div id="aps" class="tiles"></div>
+      </article>
+      <article class="panel">
+        <h2>UniFi <small id="n-legacy"></small></h2>
+        <div id="legacy-devices" class="tiles" aria-label="Equipamentos UniFi"></div>
+        <div id="legacy-aps" class="tiles"><div class="empty">Aguardando coleta UniFi</div></div>
+      </article>
+      <article class="panel">
+        <h2>Omada <small id="n-om"></small></h2>
+        <div id="omada" class="omada-list"></div>
+        <section class="flor-ap-board" aria-label="APs avulsos: APs diretos, por ARP">
+          <h2>APs avulsos <small>por ARP</small><small id="n-flor-ap"></small></h2>
+          <div id="flor-aps" class="tiles"><div class="empty">Aguardando coleta</div></div>
+        </section>
+      </article>
+    </section>
+      <article class="panel backups backup-pair">
+        <span id="n-bk" hidden></span>
+        <div class="bk-columns">
+          <section class="panel bk-column bk-fail" aria-label="Backups: falhas confirmadas">
+            <h2>Falhas <small id="n-bk-fail"></small></h2>
+            <div id="bk-fail" class="bk-list"></div>
+          </section>
+          <section class="panel bk-column bk-attention" aria-label="Backups: pendências de configuração e informação">
+            <h2>Pendências <small id="n-bk-attention"></small></h2>
+            <div id="bk-attention" class="bk-list"></div>
+          </section>
+          <section class="panel bk-column bk-wait" aria-label="Backups: aguardando conclusão">
+            <h2>Aguardando <small id="n-bk-wait"></small></h2>
+            <div id="bk-wait" class="bk-list"></div>
+          </section>
+          <section class="panel bk-column bk-success" aria-label="Backups: concluídos">
+            <h2>Concluídos <small id="n-bk-success"></small></h2>
+            <div id="bk-success" class="bk-list"></div>
+          </section>
+        </div>
+      </article>
+    <aside class="panel disk-col">
+        <h2>Discos <small id="n-disk"></small></h2>
+      <div id="disks" class="disks"></div>
+    </aside>
+    <section class="network-bottom" aria-label="Firewalls e eventos">
+      <article class="panel">
+        <h2>Firewalls <small id="n-fw"></small></h2>
+        <div id="fw" class="tiles"></div>
+      </article>
+    <section class="panel problems">
+      <h2 id="timeline-title">Problemas e eventos <small id="n-prob"></small> <button id="event-history" class="theme event-history" type="button">Ver todos</button></h2>
+      <div class="event-scroll" tabindex="0" role="region" aria-labelledby="timeline-title">
+        <ol id="prob" class="event-timeline"></ol>
+      </div>
+    </section>
+    </section>
+  </main>
+  <dialog id="board-detail-dialog" class="board-detail-dialog"><header><h2 id="board-detail-title"></h2><form method="dialog"><button type="submit" class="theme">Fechar</button></form></header><div id="board-detail-content"></div></dialog>
+  <main id="server-page" class="mon-server-page" hidden><header><h1>Servidores</h1><p id="server-feed" role="status">Consultando o Zabbix…</p></header><div id="server-cards"></div></main>
+  <main id="devices-page" hidden>
+    <header><h1>Dispositivos</h1><span id="devices-count" role="status">Consultando o Zabbix…</span><span class="sul-key"><span><i class="on">●</i> Online</span><span><i class="off">●</i> Sem resposta</span><span><i>●</i> Sem dados</span></span></header>
+    <div id="devices-cards"></div>
+  </main>
+  <script src="assets/js/labels.js"></script>
+  <script src="assets/js/devices.js" defer></script>
+  <script src="assets/js/servers.js" defer></script>
+  <script src="assets/js/hds.js"></script>
+  <script src="assets/js/wg-online.js" defer></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/monitor-controls.js"></script>
+  <script src="assets/js/auto-groups.js" defer></script>
+  <span class="demo-note">DEMONSTRAÇÃO · DADOS FICTÍCIOS</span>
+</body>
+</html>

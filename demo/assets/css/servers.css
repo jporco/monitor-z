@@ -1,0 +1,253 @@
+#server-page[hidden], #server-outages[hidden] {display:none!important}
+.mon-servers-active > :is(.layout,.external-hds,#wg-online,#shift-banner,#server-outages) {display:none!important}
+.mon-server-page {margin:16px auto; padding:0 18px; max-width:1400px}
+.mon-server-page h1 {font-size:clamp(1.45rem,3vw,2.3rem); margin:0}
+.mon-server-page h2 {font-size:1.15rem}
+#server-feed {opacity:.75;margin:.35rem 0 1.15rem}
+.mon-server-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.mon-server-card {--signal:#8694a8; border:1px solid color-mix(in srgb,var(--signal),transparent 48%);border-top:3px solid var(--signal);border-radius:10px;padding:14px 16px;min-width:0;background:linear-gradient(130deg,color-mix(in srgb,var(--signal),transparent 90%),transparent 65%)}
+.mon-server-card[data-status=up] {--signal:#32b97d}
+.mon-server-card[data-status=warn] {--signal:#e2a943}
+.mon-server-card[data-status=down] {--signal:#e85c62}
+.mon-server-card h3 {margin:0;font-size:1.13rem}
+.mon-server-state {margin:.35rem 0 .75rem;font-weight:700}
+.mon-server-state:before {content:"";display:inline-block;background:var(--signal);width:.6em;height:.6em;border-radius:50%;margin-right:.5em}
+.mon-server-facts {display:grid;grid-template-columns:auto 1fr;gap:.4rem .8rem;font-size:.91rem;margin:0}
+.mon-server-facts dt {opacity:.75}
+.mon-server-facts dd {margin:0;overflow-wrap:anywhere}
+.mon-server-warnings {margin:.7rem 0 0;padding-left:1.2rem;font-size:.9rem}
+.mon-outages {margin:6px 10px;padding:7px 12px;border:1px solid #e85c62;border-radius:8px;background:color-mix(in srgb,#e85c62,transparent 90%)}
+.mon-outages h2 {margin:0 0 4px;font-size:.95rem}
+#server-outage-list {display:flex;gap:6px;flex-wrap:wrap}
+#server-outage-list span {border-radius:6px;border:1px solid color-mix(in srgb,#e85c62,transparent 48%);padding:2px 7px}
+
+/* Videowall: density is scoped to the server view. */
+.mon-server-page {
+  box-sizing:border-box; max-width:none; margin:0 auto; padding:8px 12px 10px;
+  --card-pad:8px; --card-gap:7px; --fact-gap:.22rem; --cell-min:195px;
+  --fact-size:clamp(.77rem, 1vw, .94rem);
+}
+.mon-server-page > header {display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px}
+.mon-server-page h1 {font-size:clamp(1.2rem, 2vw, 1.75rem)}
+.mon-server-page #server-feed {margin:0; font-size:.8rem}
+.mon-server-page h2 {font-size:1rem; margin:0 0 4px}
+#server-cards {display:grid; gap:8px; align-content:start}
+.mon-server-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--cell-min)),1fr)); gap:var(--card-gap); align-items:start}
+.mon-server-card {padding:var(--card-pad); border-radius:7px; border-top-width:2px}
+.mon-server-card h3 {font-size:clamp(.86rem,1.2vw,1.12rem)}
+.mon-server-state {margin:2px 0 5px;font-size:var(--fact-size)}
+.mon-server-facts {grid-template-columns:auto minmax(0,1fr);gap:var(--fact-gap) .5rem;font-size:var(--fact-size);line-height:1.2}
+.mon-server-warnings {margin:4px 0 0;padding-left:.95rem;font-size:var(--fact-size);line-height:1.2}
+.mon-server-page[data-density=compact] {--card-pad:5px;--card-gap:4px;--fact-gap:.1rem;--cell-min:178px;--fact-size:.75rem;padding-block:4px}
+.mon-server-page[data-density=compact] #server-cards {gap:4px}
+.mon-server-page[data-density=compact] .mon-server-state {margin:1px 0 3px}
+@media (max-width:520px) {
+  .mon-server-page {padding-inline:6px;--cell-min:155px}
+  .mon-server-page[data-density=compact] {--cell-min:145px}
+}
+body.mon-servers-active #server-page {width:100%; flex:none}
+.mon-server-page .mon-server-card {line-height:1.15}
+.mon-server-page .mon-server-facts dt {white-space:nowrap}
+.mon-server-page[data-density=compact] .mon-server-facts {grid-template-columns:1fr;gap:0}
+.mon-server-page[data-density=compact] .mon-server-facts dt {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.mon-server-page[data-density=compact] .mon-server-facts dd {margin-bottom:3px}
+
+/* Same status vocabulary in the light and dark server views. */
+.mon-server-page,.mon-install-dialog {
+  --mon-label:#aebbcf;--mon-ink:#eef3fa;--mon-version:#a9d0ff;--mon-time:#b2bdd0;
+  --mon-pending:#ffd28b;--mon-good:#8be2b5;--mon-dialog:#161e2a;
+}
+[data-theme="light"] :is(.mon-server-page,.mon-install-dialog) {
+  --mon-label:#4d5a6c;--mon-ink:#16263a;--mon-version:#184e86;--mon-time:#535e72;
+  --mon-pending:#864100;--mon-good:#146340;--mon-dialog:#fafcfe;
+}
+.mon-server-page h1,.mon-server-card h3 {color:var(--mon-ink)}
+.mon-server-page h2 {color:var(--mon-version);font-weight:750}
+.mon-server-page .mon-server-facts dt {color:var(--mon-label);font-weight:650;opacity:1}
+.mon-fact-value {color:var(--mon-ink)}
+.mon-fact-os {font-weight:600}
+.mon-version {
+  display:inline-block;font:600 .93em ui-monospace,monospace;color:var(--mon-version);
+  padding:0 .28em;border-radius:3px;background:color-mix(in srgb,var(--mon-version),transparent 89%);
+}
+.mon-fact-os .mon-version {margin-inline-start:.4em}
+.mon-fact-time,.mon-fact-muted {color:var(--mon-time);font-size:.93em}
+.mon-fact-time {font-variant-numeric:tabular-nums}
+.mon-fact-updates {display:flex;gap:.24em .55em;align-items:baseline;flex-wrap:wrap}
+.mon-update-status {font-weight:750;color:var(--mon-time)}
+.mon-update-status[data-update="available"] {color:var(--mon-pending)}
+.mon-update-status[data-update="clear"] {color:var(--mon-good)}
+.mon-install-button,.mon-install-dialog button,.mon-install-dialog a:not([hidden]) {
+  font-family:inherit; font-size:.93em; font-weight:650; line-height:1.1;
+  padding:.2rem .45rem;border:1px solid color-mix(in srgb,var(--mon-version),transparent 48%);
+  border-radius:4px;color:var(--mon-version);background:transparent;cursor:pointer;
+}
+.mon-install-button:hover,.mon-install-dialog button:hover,.mon-install-dialog a:hover {
+  background:color-mix(in srgb,var(--mon-version),transparent 86%);
+}
+.mon-install-dialog {max-width:min(28rem,calc(100% - 3rem));color:var(--mon-ink);background:var(--mon-dialog);border:1px solid var(--mon-label);border-radius:8px;padding:1rem 1.2rem}
+.mon-install-dialog::backdrop {background:#0009}
+.mon-install-dialog h2 {margin:0}
+.mon-install-name {color:var(--mon-version);font-weight:700}
+.mon-install-dialog form {display:flex;gap:.5rem;justify-content:flex-end}
+.mon-server-page[data-density="compact"] .mon-server-facts dt:not(:nth-last-child(2)){position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.mon-server-page[data-density="compact"] .mon-server-facts {grid-template-columns:auto minmax(0,1fr);gap:1px .35rem}
+.mon-server-page[data-density="compact"] .mon-server-facts dt {font-size:.88em}
+.mon-server-page[data-density="compact"] .mon-server-facts dt:nth-last-child(2) + dd {grid-column:1/-1}
+
+@media (min-width:970px) and (max-width:1150px) {
+  .mon-server-page[data-density="compact"] {--cell-min:158px}
+  .mon-server-page[data-density="compact"] .mon-server-facts dt:not(:nth-last-child(2)) {white-space:normal}
+}
+
+/* Compact status header and denser videowall grid. */
+.mon-server-page {--card-pad:6px;--card-gap:6px;--fact-gap:.17rem;--cell-min:174px;--fact-size:clamp(.72rem,.88vw,.86rem)}
+.mon-server-page #server-cards {gap:6px}
+.mon-server-card h3 {display:flex;gap:.45em;align-items:baseline;margin:0 0 .35em;font-size:clamp(.82rem,1.03vw,1rem)}
+.mon-state-dot {display:inline-block;width:.58em;height:.58em;flex:0 0 .58em;background:var(--signal);border-radius:50%;align-self:center}
+.mon-server-facts dd {min-width:0}
+.mon-fact-updates .mon-install-button {order:1}
+.mon-fact-updates .mon-fact-time {order:2}
+.mon-job-state {color:var(--mon-version);font-weight:650}
+@media (max-width:520px) {.mon-server-page{--cell-min:150px}}
+
+@media (min-width:970px) and (max-height:650px) {
+ .mon-server-page[data-density=compact] #server-cards:has(>section:nth-child(3):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mon-server-page[data-density=compact] #server-cards:has(>section:nth-child(3):last-child) >section:nth-child(2) {grid-column:1/-1;grid-row:2}
+ .mon-server-page[data-density=compact] #server-cards:has(>section:nth-child(3):last-child) >section:is(:first-child,:nth-child(3)) .mon-server-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mon-server-page[data-density=compact] .mon-server-facts dt {white-space:normal}
+}
+
+/* Four sites on short monitor layouts. */
+@media (min-width:970px) and (max-height:750px) {
+ .mon-server-page:has(#server-cards > section:nth-child(4)) {--card-pad:4px;--fact-size:.73rem;padding-block:4px}
+ .mon-server-page #server-cards:has(>section:nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .mon-server-page #server-cards:has(>section:nth-child(4):last-child) .mon-server-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .mon-server-page #server-cards:has(>section:nth-child(4):last-child) .mon-server-facts {gap:1px .28rem}
+ .mon-server-page #server-cards:has(>section:nth-child(4):last-child) .mon-server-facts dt {white-space:normal}
+}
+
+/* Fit five customer groups on the videowall without hiding server details. */
+@media (min-width:970px) {
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) {grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) >section:is(:nth-child(1),:nth-child(2),:nth-child(3)) {grid-column:1/-1}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) >section:nth-child(4) {grid-column:1;grid-row:4}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) >section:nth-child(5) {grid-column:2;grid-row:4}
+}
+@media (min-width:970px) and (max-height:750px) {
+ .mon-server-page:has(#server-cards > section:nth-child(5):last-child) {--card-pad:4px}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) {gap:4px}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) .mon-server-grid {--cell-min:155px;gap:4px}
+ .mon-server-page #server-cards:has(>section:nth-child(5):last-child) .mon-server-facts dd {margin-bottom:0}
+}
+
+/* Client boundaries remain visible even when server cards sit close together. */
+#server-cards > section {
+  box-sizing:border-box; min-width:0; padding:5px; border:1px solid color-mix(in srgb,var(--mon-label),transparent 73%);
+  border-radius:7px; background:color-mix(in srgb,var(--mon-label),transparent 97%);
+}
+#server-cards > section h2 {margin:0 2px 4px;font-size:.9rem}
+
+@media (min-width:1000px) {
+ .mon-server-page #server-cards:has(>section:nth-child(6)) {grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:stretch}
+ .mon-server-page #server-cards > section {grid-column:span 3;padding:4px}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(2)) {grid-column:span 4}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(3)) {grid-column:span 6}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(6)) {grid-column:1/-1}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(1) {grid-row:1;grid-column:span 7}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(3) {grid-row:1;grid-column:span 5}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(2) {grid-row:2}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(4) {grid-row:3;grid-column:span 7}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(6) {grid-row:3;grid-column:span 3}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(5) {grid-row:3;grid-column:span 2}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(n+7):nth-child(-n+9) {grid-row:4}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(7) {grid-column:span 6}
+ .mon-server-page #server-cards:has(>section:nth-child(13):last-child) > section:nth-child(9) {grid-column:span 2}
+ .mon-server-page #server-cards:has(>section:nth-child(6)) .mon-server-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr));gap:4px}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(2):last-child) .mon-server-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(3):last-child) .mon-server-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(4):last-child) .mon-server-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mon-server-page #server-cards > section:has(.mon-server-card:nth-child(6):last-child) .mon-server-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mon-server-page #server-cards > section .mon-server-card {padding:4px}
+ .mon-server-page #server-cards .mon-server-facts {display:block;font-size:clamp(.65rem,.8vw,.81rem);line-height:1.18}
+ .mon-server-page #server-cards .mon-server-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .mon-server-page #server-cards .mon-server-facts dd {margin:0;min-width:0}
+ .mon-server-page #server-cards .mon-server-facts dd:not(.mon-fact-updates) {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .mon-server-page #server-cards .mon-server-warnings {font-size:.67rem;margin-top:2px}
+ .mon-server-page #server-cards .mon-server-warnings li {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+@media (min-width:1000px) and (max-height:790px) {
+ .mon-server-page #server-cards > section {padding:3px}
+ .mon-server-page #server-cards > section h2 {margin-bottom:2px;font-size:.81rem}
+ .mon-server-page #server-cards > section .mon-server-card {padding:3px}
+ .mon-server-page #server-cards .mon-server-card h3 {font-size:.76rem;margin-bottom:2px}
+ .mon-server-page #server-cards .mon-server-facts {font-size:.67rem}
+ .mon-server-page #server-cards .mon-server-warnings {font-size:.64rem}
+ .mon-server-page #server-cards .mon-server-card .mon-fact-updates {gap:0 3px}
+ .mon-server-page #server-cards .mon-server-card .mon-fact-updates > time {display:none}
+}
+
+.mon-server-page #server-cards.auto-card-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense;align-items:start;gap:4px}
+.mon-server-page #server-cards.auto-card-grid > section {grid-row:auto!important;grid-column:span var(--group-span,12)!important;min-width:0}
+.mon-server-page #server-cards.auto-card-grid > section .mon-server-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+.mon-server-page #server-cards.auto-card-grid .mon-server-facts dd,
+.mon-server-page #server-cards.auto-card-grid .mon-server-warnings li {white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.mon-server-page #server-cards.auto-card-grid .mon-fact-updates > time {display:inline}
+body.mon-servers-active {overflow-y:auto}
+.auto-card-grid > section > h2[draggable=true] {cursor:grab}
+@media(max-width:700px){.mon-server-page #server-cards.auto-card-grid > section {grid-column:1/-1!important}}
+.auto-card-grid > section[hidden] {display:none!important}
+.auto-page-label {color:var(--mu);font-size:10px;margin-left:auto}
+
+/* One continuous view. Dense measured tiles fill blank gaps without hiding hosts. */
+.mon-server-page {padding:4px 7px 5px}
+.mon-server-page > header {gap:7px;margin-bottom:3px}
+.mon-server-page h1 {font-size:17px}
+.mon-server-page #server-feed {font-size:11px}
+#server-page #server-cards.mon-packed-grid {
+  grid-template-columns:repeat(24,minmax(0,1fr));grid-auto-rows:1px;
+  grid-auto-flow:row dense;column-gap:4px;row-gap:0;align-items:start;
+}
+#server-page #server-cards.mon-packed-grid > section {
+  grid-column:var(--group-x,1) / span var(--group-span,24)!important;grid-row:var(--group-y,1) / span var(--group-height,1)!important;
+  align-self:start;padding:3px;min-height:0;
+}
+#server-page #server-cards.mon-packed-grid > section .mon-server-grid {
+  grid-template-columns:repeat(var(--card-columns,1),minmax(0,1fr));gap:3px;align-items:start;
+}
+#server-page #server-cards.mon-packed-grid > section h2 {font-size:11px;line-height:1.15;margin:0 1px 3px;overflow-wrap:anywhere}
+#server-page #server-cards.mon-packed-grid .mon-server-card {padding:3px 4px;line-height:1.13}
+#server-page #server-cards.mon-packed-grid .mon-server-card h3 {font-size:11.5px;line-height:1.12;margin-bottom:2px}
+#server-page #server-cards.mon-packed-grid .mon-server-facts {display:block;font-size:10.5px;line-height:1.17}
+#server-page #server-cards.mon-packed-grid .mon-server-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#server-page #server-cards.mon-packed-grid .mon-server-facts dd {margin:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#server-page #server-cards.mon-packed-grid .mon-server-warnings {font-size:10px;line-height:1.15;margin:2px 0 0;padding-inline-start:11px}
+#server-page #server-cards.mon-packed-grid .mon-server-warnings li {white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#server-page #server-cards.mon-packed-grid .mon-fact-updates {gap:0 3px}
+#server-page #server-cards.mon-packed-grid[data-pack=compact] .mon-server-card {padding:2px 3px}
+#server-page #server-cards.mon-packed-grid[data-pack=compact] .mon-server-facts {font-size:10px}
+#server-page #server-cards.mon-packed-grid[data-pack=compact] .mon-server-warnings {font-size:9.5px}
+#server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-card {padding:2px}
+#server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-card h3 {font-size:10.5px}
+#server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-facts {font-size:9.5px}
+#server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-warnings {font-size:9px}
+#server-page #server-cards.mon-packed-grid[data-pack=mobile] {grid-template-columns:1fr;grid-auto-rows:auto;gap:4px}
+#server-page #server-cards.mon-packed-grid[data-pack=mobile] > section {grid-column:1/-1!important;grid-row:auto!important}
+#server-page #server-cards.mon-packed-grid[data-pack=mobile] > section .mon-server-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+
+html:has(body.mon-servers-active) {scrollbar-gutter:stable}
+
+@media(min-width:1600px){
+ #server-page #server-cards.mon-packed-grid[data-pack=normal] .mon-server-card h3{font-size:13px}
+ #server-page #server-cards.mon-packed-grid[data-pack=normal] .mon-server-facts{font-size:12px}
+ #server-page #server-cards.mon-packed-grid[data-pack=normal] .mon-server-warnings{font-size:11px}
+ #server-page #server-cards.mon-packed-grid[data-pack=normal] > section h2{font-size:12px}
+}
+
+@media(max-width:1100px){
+ #server-page #server-cards.mon-packed-grid[data-pack=tight] > section{padding:2px}
+ #server-page #server-cards.mon-packed-grid[data-pack=tight] > section h2{margin-bottom:2px}
+ #server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-card{padding:1px 2px}
+ #server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-facts{line-height:1.1}
+ #server-page #server-cards.mon-packed-grid[data-pack=tight] .mon-server-warnings{line-height:1.08}
+}
